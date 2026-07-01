@@ -1635,10 +1635,10 @@ def create_interface():
         
         with gr.Tabs():
             # ========== TAB 1: SINGLE PREDICTION ==========
-            with gr.Tab("🔬 Single Prediction"):
+            with gr.Tab(" Single Prediction"):
                 with gr.Row():
                     with gr.Column(scale=1):
-                        gr.Markdown("### 📝 Input")
+                        gr.Markdown("###  Input")
                         smiles_input = gr.Textbox(
                             label="SMILES String",
                             placeholder="Enter molecular SMILES (e.g., CN1C=NC2=C1C(=O)N(C(=O)N2C)C)",
@@ -1646,7 +1646,7 @@ def create_interface():
                             info="Optional in Manual Mode - Leave empty to predict using only manual descriptors"
                         )
                         
-                        gr.Markdown("### 🎛️ Manual Parameter Adjustment")
+                        gr.Markdown("###  Manual Parameter Adjustment")
                         use_manual = gr.Checkbox(
                             label="Override with Manual Parameters",
                             value=False,
@@ -1671,10 +1671,10 @@ def create_interface():
                             manual_ve = gr.Slider(*DESCRIPTOR_RANGES["ValenceElectrons"], 
                                                  label="Valence Electrons", step=1)
                         
-                        predict_btn = gr.Button("🚀 Predict Bitterness", 
+                        predict_btn = gr.Button(" Predict Bitterness", 
                                                variant="primary", size="lg")
                         
-                        gr.Markdown("### 📚 Example Molecules")
+                        gr.Markdown("###  Example Molecules")
                         example_name = gr.Textbox(visible=False)
                         gr.Examples(
                             examples=EXAMPLES,
@@ -1684,7 +1684,7 @@ def create_interface():
                         )
                     
                     with gr.Column(scale=2):
-                        gr.Markdown("### 🎯 Prediction Results")
+                        gr.Markdown("###  Prediction Results")
                         result_output = gr.HTML()
                         
                         with gr.Row():
@@ -1733,7 +1733,7 @@ def create_interface():
             # ========== TAB 3: MODEL INFO ==========
             with gr.Tab("ℹ️ Model Information"):
                                 gr.Markdown("""
-                                ## 🎓 About BitterPredict Pro
+                                ## About BitterPredict Pro
 
                                 **BitterPredict Pro** is a machine learning–based molecular bitterness prediction tool designed to screen chemical compounds using their SMILES representation and RDKit-derived molecular features.
 
