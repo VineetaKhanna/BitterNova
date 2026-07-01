@@ -1,0 +1,46 @@
+{
+  "dataset": "final_dataset_unique_compounds_local_internet.csv",
+  "n_rows": 8008,
+  "class_counts": {
+    "bitter": 3702,
+    "non-bitter": 4306
+  },
+  "roc_auc": 0.9581499728049554,
+  "confusion_matrix": [
+    [
+      444,
+      77
+    ],
+    [
+      65,
+      789
+    ]
+  ],
+  "classification_report": {
+    "non-bitter": {
+      "precision": 0.8722986247544204,
+      "recall": 0.8522072936660269,
+      "f1-score": 0.8621359223300971,
+      "support": 521.0
+    },
+    "bitter": {
+      "precision": 0.9110854503464203,
+      "recall": 0.9238875878220141,
+      "f1-score": 0.9174418604651163,
+      "support": 854.0
+    },
+    "accuracy": 0.8967272727272727,
+    "macro avg": {
+      "precision": 0.8916920375504204,
+      "recall": 0.8880474407440204,
+      "f1-score": 0.8897888913976066,
+      "support": 1375.0
+    },
+    "weighted avg": {
+      "precision": 0.8963887695221062,
+      "recall": 0.8967272727272727,
+      "f1-score": 0.8964859377245018,
+      "support": 1375.0
+    }
+  }
+}
