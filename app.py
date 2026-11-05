@@ -1623,7 +1623,7 @@ def create_interface():
                     Molecule Bitterness Screening • Fast, Bright, Production Inference
                 </p>
                 <div class="stats-strip">
-                    <div class="stats-card"><div class="stats-val">89.7%</div><div class="stats-lbl">Accuracy</div></div>
+                    <div class="stats-card"><div class="stats-val">89.14%</div><div class="stats-lbl">Accuracy</div></div>
                     <div class="stats-card"><div class="stats-val">0.958</div><div class="stats-lbl">AUC Score</div></div>
                     <div class="stats-card"><div class="stats-val">3,702</div><div class="stats-lbl">Bitter (n)</div></div>
                     <div class="stats-card"><div class="stats-val">8,008</div><div class="stats-lbl">Total Compounds</div></div>
