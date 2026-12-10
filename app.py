@@ -417,7 +417,7 @@ def predict_bitterness(smiles: str, use_manual: bool = False,
     """Main prediction function with manual parameter override"""
     
     if not MODEL_LOADED:
-        return ("⚠️ Model not loaded. Please train the model first.", 
+        return ("Model not loaded. Please train the model first.", 
                 None, None, None, pd.DataFrame(), "N/A")
     
     # In manual mode, allow prediction without SMILES (descriptors only)
@@ -459,22 +459,22 @@ def predict_bitterness(smiles: str, use_manual: bool = False,
     else:
         # Automatic mode requires SMILES
         if not smiles or not smiles.strip():
-            return ("⚠️ Please enter a valid SMILES string.", 
+            return ("Please enter a valid SMILES string.", 
                     None, None, None, pd.DataFrame(), "N/A")
         
         mol = Chem.MolFromSmiles(smiles)
         if mol is None:
-            return ("❌ Invalid SMILES string. Please check your input.", 
+            return ("Invalid SMILES string. Please check your input.", 
                     None, None, None, pd.DataFrame(), "N/A")
         
         descriptors = compute_descriptors(smiles)
         if descriptors is None:
-            return ("❌ Error computing descriptors.", 
+            return ("Error computing descriptors.", 
                     None, None, None, pd.DataFrame(), "N/A")
         
         fp = get_morgan_fp(smiles)
         if fp is None:
-            return ("❌ Error computing fingerprint.", 
+            return ("Error computing fingerprint.", 
                     None, None, None, pd.DataFrame(), "N/A")
         mol_img = draw_molecule(smiles)
         
@@ -565,19 +565,19 @@ def predict_bitterness(smiles: str, use_manual: bool = False,
         return result_html, mol_img, gauge_img, radar_img, desc_df, risk_category
         
     except Exception as e:
-        return (f"❌ Error during prediction: {str(e)}", 
+        return (f"Error during prediction: {str(e)}", 
                 None, None, None, pd.DataFrame(), "N/A")
 
 def predict_batch(file):
     """Batch prediction from CSV file"""
     if not MODEL_LOADED:
-        return "⚠️ Model not loaded. Please train the model first."
+        return "Model not loaded. Please train the model first."
     
     try:
         df = pd.read_csv(file.name)
         
         if 'SMILES' not in df.columns and 'smiles' not in df.columns:
-            return "❌ CSV must contain a 'SMILES' or 'smiles' column."
+            return "CSV must contain a 'SMILES' or 'smiles' column."
         
         smiles_col = 'SMILES' if 'SMILES' in df.columns else 'smiles'
         results = []
@@ -643,7 +643,7 @@ def predict_batch(file):
         return result_df
         
     except Exception as e:
-        return f"❌ Error processing file: {str(e)}"
+        return f"Error processing file: {str(e)}"
 
 
 def fetch_smiles_from_pubchem(name: str):
@@ -1618,7 +1618,7 @@ def create_interface():
         
         gr.HTML(f"""
             <div class="main-header">
-                <h1 style="margin-bottom: 6px;"> BitterPredict Pro</h1>
+                <h1 style="margin-bottom: 6px;"> BitterNova</h1>
                 <p style="font-size: 18px; margin: 10px 0;">
                     Molecule Bitterness Screening • Fast, Bright, Production Inference
                 </p>
@@ -1731,11 +1731,11 @@ def create_interface():
                             name_desc_output = gr.Dataframe(label="Molecular Descriptors")
 
             # ========== TAB 3: MODEL INFO ==========
-            with gr.Tab("ℹ️ Model Information"):
+            with gr.Tab("Model Information"):
                                 gr.Markdown("""
-                                ## About BitterPredict Pro
+                                ## About BitterNova
 
-                                **BitterPredict Pro** is a machine learning–based molecular bitterness prediction tool designed to screen chemical compounds using their SMILES representation and RDKit-derived molecular features.
+                                **BitterNova** is a machine learning–based molecular bitterness prediction tool designed to screen chemical compounds using their SMILES representation and RDKit-derived molecular features.
 
                                 The system combines molecular descriptors, structural fingerprints, and calibrated XGBoost classification to estimate the probability that a compound may taste bitter.
 
@@ -1774,7 +1774,7 @@ def create_interface():
 
                                 ## Molecular Features Used
 
-                                BitterPredict uses the following RDKit molecular descriptors along with Morgan fingerprints to capture both physicochemical and structural properties of each compound.
+                                BitterNova uses the following RDKit molecular descriptors along with Morgan fingerprints to capture both physicochemical and structural properties of each compound.
 
                                 | Descriptor | Description | Relevance |
                                 |---|---|---|
@@ -1791,7 +1791,7 @@ def create_interface():
 
                                 ## Prediction Categories
 
-                                BitterPredict reports a calibrated bitterness probability and assigns each compound to an interpretable category:
+                                BitterNova reports a calibrated bitterness probability and assigns each compound to an interpretable category:
 
                                 | Probability Range | Category |
                                 |---|---|
@@ -1827,7 +1827,7 @@ def create_interface():
 
                                 ## Disclaimer
 
-                                BitterPredict Pro is intended for research, educational, and early-stage screening purposes. Predictions are computational estimates and should not be treated as definitive sensory or toxicological conclusions without experimental validation.
+                                BitterNova is intended for research, educational, and early-stage screening purposes. Predictions are computational estimates and should not be treated as definitive sensory or toxicological conclusions without experimental validation.
                                 """)
         
         # ========== EVENT HANDLERS ==========
