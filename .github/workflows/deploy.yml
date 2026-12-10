@@ -18,12 +18,56 @@ jobs:
         with:
           lfs: true
 
-      - name: Sync to Hugging Face
-        uses: huggingface/hub-sync@v0.3.0
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
-          github_repo_id: ${{ github.repository }}
-          huggingface_repo_id: vineetakhanna/BitterNova
-          hf_token: ${{ secrets.HF_TOKEN }}
-          repo_type: space
-          space_sdk: gradio
-          delete_removed: false
+          python-version: '3.11'
+
+      - name: Install Hugging Face Hub
+        run: pip install huggingface_hub==2.7.0
+
+      - name: Authenticate and deploy to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+
+          token = os.environ.get("HF_TOKEN")
+
+          if not token:
+              raise RuntimeError("HF_TOKEN secret is missing.")
+
+          api = HfApi(token=token)
+
+          user = api.whoami()["name"]
+          print("Authenticated user:", user)
+
+          if user != "vineetakhanna":
+              raise RuntimeError("Incorrect Hugging Face account.")
+
+          repo_id = "vineetakhanna/BitterNova"
+
+          info = api.space_info(repo_id)
+          print("Space verified:", info.id)
+
+          api.upload_folder(
+              folder_path=".",
+              repo_id=repo_id,
+              repo_type="space",
+              allow_patterns=[
+                  "README.md",
+                  "app.py",
+                  "requirements.txt",
+                  "model_utils.py",
+                  "final_bitter_model_metrics.json",
+                  "final_bitter_xgb_model.pkl",
+                  "final_bitter_xgb_scaler.pkl",
+                  "merged_dataset_combined.csv"
+              ],
+              commit_message="Automated deployment from GitHub"
+          )
+
+          print("BitterNova deployed successfully!")
+          PY
