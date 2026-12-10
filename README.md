@@ -13,6 +13,9 @@ pinned: false
 
 # BitterNova  - Hugging Face Spaces Edition
 
+[![Launch BitterNova](https://img.shields.io/badge/Hugging%20Face-Launch%20BitterNova-FFD21E?style=for-the-badge&logo=huggingface)](https://huggingface.co/spaces/vineetakhanna/BitterNova)
+
+
 **Advanced Bitter Compound Prediction using Machine Learning**
 
 > Fast, production-ready molecule bitterness screening powered by XGBoost and RDKit.
