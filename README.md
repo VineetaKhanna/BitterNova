@@ -1,5 +1,17 @@
+---
+title: "BitterNova"
+emoji: "🧪"
+colorFrom: "yellow"
+colorTo: "pink"
+sdk: "gradio"
+sdk_version: "6.19.0"
+app_file: "app.py"
+python_version: "3.10"
+pinned: false
+---
 
-#BitterNova  - Hugging Face Spaces Edition
+
+# BitterNova  - Hugging Face Spaces Edition
 
 **Advanced Bitter Compound Prediction using Machine Learning**
 
