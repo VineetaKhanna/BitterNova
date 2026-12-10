@@ -1,5 +1,5 @@
 ---
-title: "BitterPredict"
+title: "BitterNova"
 emoji: "🧪"
 colorFrom: "yellow"
 colorTo: "pink"
@@ -10,16 +10,16 @@ python_version: "3.10"
 pinned: false
 ---
 
-# 🧪 BitterPredict Pro - Hugging Face Spaces Edition
+# 🧪 BitterNova  - Hugging Face Spaces Edition
 
 **Advanced Bitter Compound Prediction using Machine Learning**
 
 > Fast, production-ready molecule bitterness screening powered by XGBoost and RDKit.
 > Deployed on Hugging Face Spaces with free CPU hardware.
 
-## What is BitterPredict?
+## What is BitterNova?
 
-BitterPredict is a machine learning tool that predicts whether a chemical compound will taste bitter. It uses:
+BitterNova is a machine learning tool that predicts whether a chemical compound will taste bitter. It uses:
 
 - **RDKit**: To compute 8 key molecular descriptors
 - **Morgan Fingerprints**: To capture molecular structure (2048-bit)
@@ -76,7 +76,7 @@ The app will launch at: `http://localhost:7860`
 ### Hugging Face Spaces
 
 1. **Create a new Space**: [Create Space on HF](https://huggingface.co/new-space)
-   - Space name: e.g., `bitterpredict-pro`
+   - Space name: e.g., `bitternova`
    - Owner: Your username
    - License: MIT (or your choice)
    - SDK: **Gradio**
@@ -102,7 +102,7 @@ The app will launch at: `http://localhost:7860`
 
 4. **Deploy**: 
    - Spaces will auto-deploy on file push
-   - Your app will be live at: `https://huggingface.co/spaces/{your-username}/bitterpredict-pro`
+   - Your app will be live at: `https://huggingface.co/spaces/{your-username}/bitterNova`
 
 ---
 
@@ -239,7 +239,7 @@ This project is provided as-is for research and educational purposes.
 
 ## 👨‍💻 Authors
 
-**BitterPredict Development Team** (June 2026)
+**BitterNova Development Team** (June 2026)
 
 ---
 
