@@ -1,5 +1,5 @@
 """
-🧪 BitterPredict - Advanced Bitter Compound Prediction Interface
+🧪 BitterNova - Advanced Bitter Compound Prediction Interface
 An aesthetic, multi-functional web application for predicting compound bitterness
 """
 
@@ -1242,7 +1242,7 @@ def predict_by_smiles(smiles_query: str):
     query = (smiles_query or "").strip()
     if not query:
         return (
-            "⚠️ Please enter a SMILES string.",
+            " Please enter a SMILES string.",
             None, None, None, pd.DataFrame(), pd.DataFrame(), ""
         )
 
@@ -1250,7 +1250,7 @@ def predict_by_smiles(smiles_query: str):
     can = canonicalize_smiles(query)
     if can is None:
         return (
-            "❌ Invalid SMILES string. Please check your input.",
+            " Invalid SMILES string. Please check your input.",
             None, None, None, pd.DataFrame(), pd.DataFrame(), ""
         )
 
@@ -1304,7 +1304,7 @@ def smart_search_predict(query: str, mode: str):
     text = (query or "").strip()
     if not text:
         return (
-            "⚠️ Please enter a query.",
+            " Please enter a query.",
             None, None, None, pd.DataFrame(), pd.DataFrame(), ""
         )
 
@@ -1324,14 +1324,14 @@ def predict_by_name(compound_name: str):
     """Search compound by name and predict bitterness using matched SMILES."""
     if DATASET_DF.empty:
         return (
-            "⚠️ Dataset not available for name-based search.",
+            " Dataset not available for name-based search.",
             None, None, None, pd.DataFrame(), pd.DataFrame(), ""
         )
 
     name_q = (compound_name or "").strip()
     if not name_q:
         return (
-            "⚠️ Please enter a compound name.",
+            " Please enter a compound name.",
             None, None, None, pd.DataFrame(), pd.DataFrame(), ""
         )
 
@@ -1453,10 +1453,10 @@ def predict_by_name(compound_name: str):
 
         return (
             (
-                f"❌ Could not resolve '<b>{escape(name_q)}</b>' to a valid molecular structure. "
+                f"Could not resolve '<b>{escape(name_q)}</b>' to a valid molecular structure. "
                 "Please enter a SMILES string directly."
                 if name_override_label is not None else
-                f"❌ No compound found for '<b>{escape(name_q)}</b>' in dataset or PubChem.{did_you_mean}"
+                f"No compound found for '<b>{escape(name_q)}</b>' in dataset or PubChem.{did_you_mean}"
             ),
             None, None, None, pd.DataFrame(), pd.DataFrame(), ""
         )
@@ -1618,7 +1618,7 @@ def create_interface():
         
         gr.HTML(f"""
             <div class="main-header">
-                <h1 style="margin-bottom: 6px;">🧪 BitterPredict Pro</h1>
+                <h1 style="margin-bottom: 6px;"> BitterPredict Pro</h1>
                 <p style="font-size: 18px; margin: 10px 0;">
                     Molecule Bitterness Screening • Fast, Bright, Production Inference
                 </p>
@@ -1696,7 +1696,7 @@ def create_interface():
                             desc_output = gr.Dataframe(label="Molecular Descriptors")
             
             # ========== TAB 2: SMART SEARCH ==========
-            with gr.Tab("🔎 Smart Search (Name / SMILES)"):
+            with gr.Tab("Smart Search (Name / SMILES)"):
                 gr.Markdown("""
                 <div class="feature-note">
                 <strong>One search box for everything:</strong> Compound name or SMILES string.
@@ -1872,7 +1872,7 @@ def create_interface():
 
 if __name__ == "__main__":
     if not MODEL_LOADED:
-        print("⚠️ Warning: Model files not found!")
+        print(" Warning: Model files not found!")
         print(f"   Please ensure these files exist:")
         print(f"   - {MODEL_PATH}")
         print(f"   - {SCALER_PATH}")
